@@ -25,8 +25,8 @@
   ================================================================
   COMO EDITAR (3 passos):
 
-  1) WHATSAPP — JA CONFIGURADO: 5519991030274 (6 botoes na pagina).
-     Se o numero mudar, use Localizar e Substituir em todo o arquivo.
+  1) AGENDAMENTO — os botoes "Agendar meu horario" levam para agendar.html.
+     Servicos, horarios e WhatsApp ficam em agenda/regras.js.
 
   2) MODO RASCUNHO — ja desligado. Se um dia precisar destacar trechos
      a revisar, ponha data-draft="on" na tag <html> e marque o trecho
@@ -552,12 +552,12 @@ html[data-draft="on"] .so-rascunho{display:block}
     </p>
 
     <div class="cta-bloco">
-      <a class="cta" href="https://wa.me/5519991030274?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Dumnus%20Hub.">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2"/></svg>
+      <a class="cta" href="agendar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-agenda"/></svg>
         Agendar meu horário
       </a>
       <p class="cta-micro">
-        Abre direto no WhatsApp. Leva 1 minuto.
+        Escolha o serviço, o dia e o horário. Leva 1 minuto.
       </p>
     </div>
 
@@ -624,8 +624,8 @@ html[data-draft="on"] .so-rascunho{display:block}
     </div>
 
     <div class="cta-bloco">
-      <a class="cta" href="https://wa.me/5519991030274?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Dumnus%20Hub.">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2"/></svg>
+      <a class="cta" href="agendar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-agenda"/></svg>
         Agendar meu horário
       </a>
       <p class="cta-micro">Leva menos de 1 minuto.</p>
@@ -641,8 +641,8 @@ html[data-draft="on"] .so-rascunho{display:block}
     <h2>Três passos até a cadeira</h2>
     <hr class="rule">
     <ol class="passos">
-      <li><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg><strong>Chama no WhatsApp</strong><span>A mensagem já abre pronta.</span></li>
-      <li><svg class="ico" aria-hidden="true"><use href="#i-agenda"/></svg><strong>Escolhe dia e hora</strong><span>A gente manda os horários livres.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-tesoura"/></svg><strong>Escolhe o serviço</strong><span>Corte, barba, o que precisar.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-agenda"/></svg><strong>Escolhe dia e hora</strong><span>Os horários aparecem no calendário.</span></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-cadeira"/></svg><strong>Chega e senta</strong><span>Sem fila, sem espera.</span></li>
     </ol>
   </div>
@@ -925,8 +925,8 @@ html[data-draft="on"] .so-rascunho{display:block}
     </p>
 
     <div class="cta-bloco">
-      <a class="cta" href="https://wa.me/5519991030274?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Dumnus%20Hub.">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2"/></svg>
+      <a class="cta" href="agendar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-agenda"/></svg>
         Agendar meu horário
       </a>
       <p class="cta-micro">Pergunte o valor e já marque o horário na mesma conversa.</p>
@@ -947,8 +947,7 @@ html[data-draft="on"] .so-rascunho{display:block}
       <details>
         <summary>Preciso agendar ou posso chegar e esperar?</summary>
         <p class="resp">
-          O atendimento é por hora marcada. Chame no WhatsApp e já saia com
-          o horário confirmado &mdash; e, se precisar remarcar, é só avisar ali mesmo.
+          O atendimento é por hora marcada. Agende pelo site em menos de um minuto &mdash; e, se precisar remarcar, é só avisar no WhatsApp.
         </p>
       </details>
 
@@ -1002,12 +1001,12 @@ html[data-draft="on"] .so-rascunho{display:block}
     </ul>
 
     <div class="cta-bloco">
-      <a class="cta" href="https://wa.me/5519991030274?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Dumnus%20Hub.">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2"/></svg>
+      <a class="cta" href="agendar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-agenda"/></svg>
         Agendar meu horário
       </a>
       <p class="cta-micro">
-        Abre direto no WhatsApp com a mensagem pronta. Você só envia e escolhe o horário.
+        Escolha o serviço, o dia e o horário em menos de um minuto.
       </p>
     </div>
   </div>
@@ -1021,15 +1020,15 @@ html[data-draft="on"] .so-rascunho{display:block}
     <p>Rua Regina Consulin Escalhão, 1021 &ndash; Jd. Maria Antônia, Sumaré/SP</p>
     <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Regina+Consulin+Escalh%C3%A3o%2C+1021%2C+Sumar%C3%A9+-+SP" target="_blank" rel="noopener">Como chegar (abre o mapa)</a></p>
     <p>Segunda a quinta, 9h às 19h<br>Sexta e sábado, 8h às 19h</p>
-    <p><a href="https://wa.me/5519991030274?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Dumnus%20Hub.">Agendar pelo WhatsApp</a></p>
+    <p><a href="https://wa.me/5519991030274" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
     <p style="margin-top:16px;opacity:.6">&copy; Dumnus Hub. Todos os direitos reservados.</p>
   </div>
 </footer>
 
 <!-- barra fixa de CTA no mobile -->
 <div class="barra">
-  <a class="cta" href="https://wa.me/5519991030274?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Dumnus%20Hub.">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2"/></svg>
+  <a class="cta" href="agendar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-agenda"/></svg>
     Agendar meu horário
   </a>
 </div>
@@ -1058,6 +1057,7 @@ html[data-draft="on"] .so-rascunho{display:block}
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"08:00","closes":"19:00"}
   ],
   "paymentAccepted":"Dinheiro, Pix, Cartão",
+  "potentialAction":{"@type":"ReserveAction","target":"https://www.dummnushub.com.br/agendar"},
   "employee":{"@type":"Person","name":"Vitor Tavares","jobTitle":"Barbeiro"},
   "areaServed":"Sumaré e região",
   "hasMap":"https://www.google.com/maps/search/?api=1&query=Rua+Regina+Consulin+Escalh%C3%A3o%2C+1021%2C+Sumar%C3%A9+-+SP"

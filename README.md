@@ -49,6 +49,50 @@ volta.
 
 ---
 
+## Agendamento
+
+Os botões "Agendar meu horário" levam para **`/agendar`**, um agendamento em 4 etapas:
+**Serviço → Data e hora → Seus dados → Confirmar**. A etapa "Profissional" aparece sozinha
+se houver mais de um barbeiro cadastrado.
+
+| Arquivo | O que tem |
+|---|---|
+| `agenda/regras.js` | serviços, duração de cada um, horário de funcionamento, intervalo entre horários (30 min), antecedência mínima (1 h), até quantos dias à frente (30), número do WhatsApp. **É aqui que se muda qualquer regra.** |
+| `agendar.html` | a página do agendamento |
+| `api/horarios.js` | `GET /api/horarios?data=AAAA-MM-DD&servicos=corte,barba` → horários livres |
+| `api/agendar.js` | `POST /api/agendar` → valida tudo de novo no servidor e confirma |
+| `api/_lib/calendario.js` | a ponte com a agenda. **É o único arquivo que muda para ligar o Google Agenda.** |
+
+Links diretos para um serviço, bons para anúncio: `/agendar?servico=barba` abre com a barba
+já marcada (vale qualquer id de serviço em `regras.js`).
+
+### Como funciona hoje (sem Google Agenda)
+
+Todo horário dentro do expediente aparece livre. Na confirmação, o servidor confere de novo o
+dia e o horário e abre o WhatsApp da barbearia com o pedido escrito (serviço, dia, horário,
+nome, telefone, observação). O cliente só envia; a barbearia confirma por lá.
+
+**Confirmar com a barbearia:** as durações em `agenda/regras.js` são estimativas
+(corte 30, barba 30, alisamento 60, acabamento 15, sobrancelha 15, hidratação 30 min).
+Elas decidem até que horas dá para começar um atendimento e, com a agenda ligada, quanto tempo
+fica bloqueado.
+
+### Para ligar o Google Agenda
+
+Muda só `api/_lib/calendario.js`:
+
+- `buscarOcupados(data)` passa a consultar os horários ocupados do dia (`freebusy.query`);
+- `criarAgendamento(ag)` confere de novo e cria o evento (`events.insert`);
+- `MODO` vira `'google'`. A página passa sozinha a mostrar só horário livre e a confirmar
+  na hora, sem WhatsApp.
+
+O caminho recomendado é uma **conta de serviço** do Google: o dono compartilha a agenda dele
+com o e-mail dessa conta, e as credenciais ficam em variáveis de ambiente na Vercel
+(`GOOGLE_CALENDAR_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`), nunca no código.
+O dono não precisa fazer login no site, e o acesso se revoga parando de compartilhar a agenda.
+
+---
+
 ## Garantia e SEO local
 
 **Garantia de ajuste gratuito.** Procure por `SECAO 10` no `index.html`. Está
