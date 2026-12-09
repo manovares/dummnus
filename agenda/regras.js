@@ -4,16 +4,17 @@
 
 export const FUSO = 'America/Sao_Paulo';
 
-// Duração em minutos: usada para saber até que horas dá para começar um atendimento
-// e, quando o Google Agenda for ligado, quanto tempo bloquear na agenda.
-// ATENÇÃO: valores estimados — confirmar com a barbearia.
+// Duração em minutos, informada pela barbearia: decide até que horas dá para começar um
+// atendimento e, com o Google Agenda ligado, quanto tempo fica bloqueado na agenda.
+// `grupo`: serviços do mesmo grupo são um ou outro (marcar um desmarca o outro).
+// `adicional`: aparece como "+15 min", somado ao que mais for escolhido.
 export const SERVICOS = [
-  { id: 'corte',       nome: 'Corte',       descricao: 'Degradê, social na tesoura ou máquina', duracao: 30, icone: 'tesoura' },
-  { id: 'barba',       nome: 'Barba',       descricao: 'Feita na navalha, contorno desenhado',  duracao: 30, icone: 'navalha' },
-  { id: 'alisamento',  nome: 'Alisamento',  descricao: 'Para quem quer o cabelo liso',          duracao: 60, icone: 'gota' },
-  { id: 'acabamento',  nome: 'Acabamento',  descricao: 'O pezinho, na navalha',                 duracao: 15, icone: 'pente' },
-  { id: 'sobrancelha', nome: 'Sobrancelha', descricao: 'Desenho e limpeza',                     duracao: 15, icone: 'espelho' },
-  { id: 'hidratacao',  nome: 'Hidratação',  descricao: 'Pro cabelo e pra barba',                duracao: 30, icone: 'gota' },
+  { id: 'corte',        nome: 'Corte + sobrancelha',          descricao: 'Degradê, social na tesoura ou máquina',  duracao: 40, icone: 'tesoura', grupo: 'corte' },
+  { id: 'corte-bigode', nome: 'Corte + sobrancelha + bigode', descricao: 'O corte completo, com o bigode alinhado', duracao: 50, icone: 'tesoura', grupo: 'corte' },
+  { id: 'barba',        nome: 'Barba',                        descricao: 'Feita na navalha, contorno desenhado',   duracao: 30, icone: 'navalha' },
+  { id: 'alisamento',   nome: 'Alisamento',                   descricao: 'Para quem quer o cabelo liso',           duracao: 20, icone: 'gota' },
+  { id: 'acabamento',   nome: 'Acabamento (pezinho)',         descricao: 'O contorno na navalha, entre um corte e outro', duracao: 15, icone: 'pente' },
+  { id: 'hidratacao',   nome: 'Hidratação',                   descricao: 'Pro cabelo e pra barba',                 duracao: 15, icone: 'gota', adicional: true },
 ];
 
 // Com um profissional só, a etapa de escolher profissional é pulada.
@@ -65,14 +66,19 @@ export function servicosEscolhidos(ids) {
   const lista = Array.isArray(ids) ? ids : String(ids || '').split(',').filter(Boolean);
   const unicos = [...new Set(lista)];
   const achados = unicos.map(id => SERVICOS.find(s => s.id === id));
-  return achados.length && achados.every(Boolean) ? achados : null;
+  if (!achados.length || !achados.every(Boolean)) return null;
+  const grupos = achados.map(s => s.grupo).filter(Boolean);
+  return new Set(grupos).size === grupos.length ? achados : null;
 }
 
-/** Duração total, arredondada para cima no intervalo da agenda. */
-export function duracaoTotal(servicos) {
-  const soma = servicos.reduce((t, s) => t + s.duracao, 0);
-  return Math.ceil(soma / INTERVALO_MIN) * INTERVALO_MIN;
-}
+/** Duração total em minutos. Os horários começam de 30 em 30; o tempo bloqueado é o exato. */
+export const duracaoTotal = (servicos) => servicos.reduce((t, s) => t + s.duracao, 0);
+
+/** "Corte + sobrancelha, Hidratação" */
+export const nomesServicos = (servicos) => servicos.map(s => s.nome).join(', ');
+
+/** "40 min", "1h10" */
+export const textoDuracao = (min) => min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
 
 /** O dia aceita agendamento? (aberto, não passou, dentro da janela) */
 export function diaDisponivel(iso, agora = agoraSP()) {
@@ -110,7 +116,7 @@ export function mensagemWhatsApp({ servicos, data, hora, nome, telefone, obs, pr
   const linhas = [
     'Olá! Quero agendar na Dumnus Hub:',
     '',
-    `• Serviço: ${servicos.map(s => s.nome).join(' + ')}`,
+    `• Serviço: ${nomesServicos(servicos)}`,
     `• Dia: ${dataPorExtenso(data)}`,
     `• Horário: ${hora}`,
   ];

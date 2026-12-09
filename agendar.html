@@ -61,6 +61,7 @@ h1{font:600 clamp(24px,6vw,30px)/1.15 var(--display);text-transform:uppercase;le
 .servico .ico{width:26px;height:26px;flex:0 0 auto;stroke:var(--ouro);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .servico strong{display:block;font:600 17px var(--display);text-transform:uppercase;letter-spacing:.02em}
 .servico span{display:block;color:var(--cinza);font-size:14px}
+.servico .dur{display:inline-block;margin-top:4px;font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--ouro)}
 .servico .marca{margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:2px solid var(--linha);display:grid;place-items:center}
 .servico[aria-checked="true"]{border-color:var(--ouro);background:var(--ouro-fundo)}
 .servico[aria-checked="true"] .marca{background:var(--ouro);border-color:var(--ouro)}
@@ -209,6 +210,7 @@ h1{font:600 clamp(24px,6vw,30px)/1.15 var(--display);text-transform:uppercase;le
 import {
   SERVICOS, PROFISSIONAIS, JANELA_DIAS, agoraSP, somarDias, diaDaSemana, diaDisponivel,
   servicosEscolhidos, duracaoTotal, gerarHorarios, dataPorExtenso, mensagemWhatsApp,
+  nomesServicos, textoDuracao,
 } from './agenda/regras.js';
 
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -276,18 +278,18 @@ async function carregarHorarios() {
 // ---- telas ----
 function telaServico() {
   return `<h1>Quais serviços você quer?</h1>
-  <p class="sub">Pode escolher mais de um.</p>
+  <p class="sub">Pode juntar mais de um.${st.servicos.size ? ` Total: <strong style="color:var(--creme)">${textoDuracao(duracaoTotal(escolhidos()))}</strong>` : ''}</p>
   <div class="servicos" role="group" aria-label="Serviços">
     ${SERVICOS.map(s => `
       <button type="button" class="servico" role="checkbox" aria-checked="${st.servicos.has(s.id)}" data-servico="${s.id}">
-        ${ico(s.icone)}<span><strong>${esc(s.nome)}</strong><span>${esc(s.descricao)}</span></span><i class="marca" aria-hidden="true"></i>
+        ${ico(s.icone)}<span><strong>${esc(s.nome)}</strong><span>${esc(s.descricao)}</span><em class="dur">${s.adicional ? '+' : ''}${textoDuracao(s.duracao)}</em></span><i class="marca" aria-hidden="true"></i>
       </button>`).join('')}
   </div>`;
 }
 
 function telaProfissional() {
   return `<h1>Escolha o profissional</h1>
-  <p class="sub">${escolhidos().map(s => esc(s.nome)).join(' + ')}</p>
+  <p class="sub">${esc(nomesServicos(escolhidos()))}</p>
   <div class="pros" role="radiogroup" aria-label="Profissional">
     ${PROFISSIONAIS.map(p => `
       <button type="button" class="pro" role="radio" aria-checked="${st.profissional?.id === p.id}" data-pro="${p.id}">
@@ -328,7 +330,7 @@ function telaQuando() {
 
   const com = st.profissional ? `Com ${esc(st.profissional.nome)} · ` : '';
   return `<h1>Escolha o dia e o horário</h1>
-  <p class="sub">${com}${escolhidos().map(s => esc(s.nome)).join(' + ')}</p>
+  <p class="sub">${com}${esc(nomesServicos(escolhidos()))} · ${textoDuracao(duracaoTotal(escolhidos()))}</p>
   <div class="cartao">
     <div class="mes">
       <button type="button" class="seta" data-mes="-1" aria-label="Mês anterior" ${podeVoltar ? '' : 'disabled'}></button>
@@ -350,7 +352,7 @@ function telaDados() {
   </div>
   <div class="campo">
     <label for="telefone">WhatsApp</label>
-    <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" value="${esc(st.telefone)}" placeholder="(19) 99999-9999">
+    <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" value="${esc(st.telefone)}" placeholder="(19) 99999-9999">
     <span class="erro" id="erro-telefone"></span>
   </div>
   <div class="campo">
@@ -361,7 +363,7 @@ function telaDados() {
 
 function telaConfirmar() {
   const linhas = [
-    ['Serviço', escolhidos().map(s => esc(s.nome)).join(' + '), 0],
+    ['Serviço', esc(nomesServicos(escolhidos())), 0],
     ['Dia', dataPorExtenso(st.data), PASSOS.findIndex(p => p.id === 'quando')],
     ['Horário', st.hora, -1],
     ...(st.profissional ? [['Com', esc(st.profissional.nome), -1]] : []),
@@ -383,13 +385,13 @@ function telaFim() {
   if (st.fim.confirmado) {
     return `<div class="fim"><div class="selo"></div>
       <h1>Horário confirmado</h1>
-      <p>${escolhidos().map(s => esc(s.nome)).join(' + ')}<br><strong style="color:var(--creme)">${dataPorExtenso(st.data)}, às ${st.hora}</strong></p>
+      <p>${esc(nomesServicos(escolhidos()))}<br><strong style="color:var(--creme)">${dataPorExtenso(st.data)}, às ${st.hora}</strong></p>
       <p>Rua Regina Consulin Escalhão, 1021 – Jd. Maria Antônia, Sumaré/SP</p></div>`;
   }
   return `<div class="fim"><div class="selo"></div>
     <h1>Falta só enviar</h1>
     <p>O WhatsApp abriu com o seu pedido escrito. Envie a mensagem e a barbearia confirma o horário por lá.</p>
-    <p style="font-size:14px">${escolhidos().map(s => esc(s.nome)).join(' + ')} · ${dataPorExtenso(st.data)}, às ${st.hora}</p></div>`;
+    <p style="font-size:14px">${esc(nomesServicos(escolhidos()))} · ${dataPorExtenso(st.data)}, às ${st.hora}</p></div>`;
 }
 
 // ---- desenho ----
@@ -433,7 +435,8 @@ function irPara(i) {
   desenhar();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (passoAtual() === 'quando' && st.data && !st.horarios && !st.carregando) carregarHorarios();
-  if (passoAtual() === 'dados') setTimeout(() => $('#nome')?.focus({ preventScroll: true }), 50);
+  // cursor no nome ao abrir a etapa, na hora (com atraso, roubava o foco de quem ja tinha tocado no telefone)
+  if (passoAtual() === 'dados' && !st.nome) $('#nome')?.focus({ preventScroll: true });
 }
 
 // ---- erros ----
@@ -491,7 +494,12 @@ $('#tela').addEventListener('click', (ev) => {
   esconderErro();
   if (b.dataset.servico) {
     const id = b.dataset.servico;
-    st.servicos.has(id) ? st.servicos.delete(id) : st.servicos.add(id);
+    if (st.servicos.has(id)) st.servicos.delete(id);
+    else {
+      const grupo = SERVICOS.find(s => s.id === id).grupo;
+      if (grupo) SERVICOS.filter(s => s.grupo === grupo).forEach(s => st.servicos.delete(s.id));
+      st.servicos.add(id);
+    }
     st.horarios = null; st.hora = null;               // duracao mudou: horarios precisam ser recalculados
   } else if (b.dataset.pro) {
     st.profissional = PROFISSIONAIS.find(p => p.id === b.dataset.pro);

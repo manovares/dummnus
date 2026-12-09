@@ -72,10 +72,10 @@ Todo horário dentro do expediente aparece livre. Na confirmação, o servidor c
 dia e o horário e abre o WhatsApp da barbearia com o pedido escrito (serviço, dia, horário,
 nome, telefone, observação). O cliente só envia; a barbearia confirma por lá.
 
-**Confirmar com a barbearia:** as durações em `agenda/regras.js` são estimativas
-(corte 30, barba 30, alisamento 60, acabamento 15, sobrancelha 15, hidratação 30 min).
-Elas decidem até que horas dá para começar um atendimento e, com a agenda ligada, quanto tempo
-fica bloqueado.
+**Durações (informadas pela barbearia):** corte + sobrancelha 40 min · corte + sobrancelha +
+bigode 50 · barba 30 · alisamento 20 · acabamento (pezinho) 15 · hidratação +15. Os dois
+cortes são um ou outro; os demais se somam. Os horários começam de 30 em 30 minutos, e o
+tempo que fica bloqueado na agenda é o exato (um corte de 40 min às 9h libera às 9h40).
 
 ### Para ligar o Google Agenda
 
