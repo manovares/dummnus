@@ -4,18 +4,27 @@
 
 export const FUSO = 'America/Sao_Paulo';
 
-// Duração em minutos, informada pela barbearia: decide até que horas dá para começar um
-// atendimento e, com o Google Agenda ligado, quanto tempo fica bloqueado na agenda.
-// `grupo`: serviços do mesmo grupo são um ou outro (marcar um desmarca o outro).
-// `adicional`: aparece como "+15 min", somado ao que mais for escolhido.
+// Cardápio da barbearia. Valor em reais; null = "consulte".
+// Duração em minutos: decide até que horas dá para começar um atendimento e, com o Google
+// Agenda ligado, quanto tempo fica bloqueado. Informado pela barbearia: corte + sobrancelha
+// 40, corte + sobrancelha + bigode 50, barba 30, alisamento 20, pezinho 15, hidratação +15.
+// Dividido aqui em corte 35 + sobrancelha 5; o combo com barba é 40 + 30.
+// `grupo`: um ou outro (os cortes). `inclui`: o que já vem no combo e não pode ser marcado junto.
+// `adicional`: aparece como "+15 min".
 export const SERVICOS = [
-  { id: 'corte',        nome: 'Corte + sobrancelha',          descricao: 'Degradê, social na tesoura ou máquina',  duracao: 40, icone: 'tesoura', grupo: 'corte' },
-  { id: 'corte-bigode', nome: 'Corte + sobrancelha + bigode', descricao: 'O corte completo, com o bigode alinhado', duracao: 50, icone: 'tesoura', grupo: 'corte' },
-  { id: 'barba',        nome: 'Barba',                        descricao: 'Feita na navalha, contorno desenhado',   duracao: 30, icone: 'navalha' },
-  { id: 'alisamento',   nome: 'Alisamento',                   descricao: 'Para quem quer o cabelo liso',           duracao: 20, icone: 'gota' },
-  { id: 'acabamento',   nome: 'Acabamento (pezinho)',         descricao: 'O contorno na navalha, entre um corte e outro', duracao: 15, icone: 'pente' },
-  { id: 'hidratacao',   nome: 'Hidratação',                   descricao: 'Pro cabelo e pra barba',                 duracao: 15, icone: 'gota', adicional: true },
+  { id: 'corte',        nome: 'Corte',                        descricao: 'Degradê, social na tesoura ou máquina', preco: 30, duracao: 35, icone: 'tesoura', grupo: 'corte' },
+  { id: 'barba',        nome: 'Barba',                        descricao: 'Feita na navalha, contorno desenhado',  preco: 25, duracao: 30, icone: 'navalha' },
+  { id: 'sobrancelha',  nome: 'Sobrancelha',                  descricao: 'Desenho e limpeza',                     preco: 5,  duracao: 5,  icone: 'espelho' },
+  { id: 'corte-bigode', nome: 'Corte + bigode + sobrancelha', descricao: 'O corte com o bigode alinhado',         preco: 40, duracao: 50, icone: 'tesoura', grupo: 'corte', inclui: ['sobrancelha'], combo: true },
+  { id: 'corte-barba',  nome: 'Corte + barba + sobrancelha',  descricao: 'O pacote completo',                     preco: 50, duracao: 70, icone: 'navalha', grupo: 'corte', inclui: ['barba', 'sobrancelha'], combo: true },
+  { id: 'alisamento',   nome: 'Alisamento',                   descricao: 'Para quem quer o cabelo liso',          preco: 30, duracao: 20, icone: 'gota' },
+  { id: 'hidratacao',   nome: 'Hidratação',                   descricao: 'Pro cabelo e pra barba',                preco: 10, duracao: 15, icone: 'gota', adicional: true },
+  { id: 'acabamento',   nome: 'Acabamento (pezinho)',         descricao: 'O contorno na navalha, entre um corte e outro', preco: null, duracao: 15, icone: 'pente' },
 ];
+
+/** Dois serviços não podem ir juntos? (mesmo grupo, ou um já vem dentro do outro) */
+export const conflitam = (a, b) => a.id !== b.id && (
+  (a.grupo && a.grupo === b.grupo) || (a.inclui || []).includes(b.id) || (b.inclui || []).includes(a.id));
 
 // Com um profissional só, a etapa de escolher profissional é pulada.
 export const PROFISSIONAIS = [
@@ -67,8 +76,7 @@ export function servicosEscolhidos(ids) {
   const unicos = [...new Set(lista)];
   const achados = unicos.map(id => SERVICOS.find(s => s.id === id));
   if (!achados.length || !achados.every(Boolean)) return null;
-  const grupos = achados.map(s => s.grupo).filter(Boolean);
-  return new Set(grupos).size === grupos.length ? achados : null;
+  return achados.some(a => achados.some(b => conflitam(a, b))) ? null : achados;
 }
 
 /** Duração total em minutos. Os horários começam de 30 em 30; o tempo bloqueado é o exato. */
@@ -76,6 +84,25 @@ export const duracaoTotal = (servicos) => servicos.reduce((t, s) => t + s.duraca
 
 /** "Corte + sobrancelha, Hidratação" */
 export const nomesServicos = (servicos) => servicos.map(s => s.nome).join(', ');
+
+/** "R$ 30"  ·  null -> "consulte" */
+export const textoPreco = (v) => v == null ? 'consulte' : `R$ ${String(v).replace('.', ',')}`;
+
+/** Soma dos valores; se algum serviço é "consulte", avisa. */
+export function textoTotal(servicos) {
+  const soma = servicos.reduce((t, s) => t + (s.preco || 0), 0);
+  const falta = servicos.some(s => s.preco == null);
+  return falta ? (soma ? `${textoPreco(soma)} + valor a consultar` : 'valor a consultar') : textoPreco(soma);
+}
+
+/** Corte e barba marcados separados saem mais caro que o combo: devolve o combo, se houver. */
+export function comboMaisBarato(servicos) {
+  const ids = servicos.map(s => s.id);
+  if (!ids.includes('corte') || !ids.includes('barba')) return null;
+  const combo = SERVICOS.find(s => s.id === 'corte-barba');
+  const separados = servicos.filter(s => ['corte', 'barba', 'sobrancelha'].includes(s.id)).reduce((t, s) => t + s.preco, 0);
+  return combo.preco < separados ? { combo, economia: separados - combo.preco } : null;
+}
 
 /** "40 min", "1h10" */
 export const textoDuracao = (min) => min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
@@ -119,6 +146,7 @@ export function mensagemWhatsApp({ servicos, data, hora, nome, telefone, obs, pr
     `• Serviço: ${nomesServicos(servicos)}`,
     `• Dia: ${dataPorExtenso(data)}`,
     `• Horário: ${hora}`,
+    `• Valor: ${textoTotal(servicos)}`,
   ];
   if (profissional && PROFISSIONAIS.length > 1) linhas.push(`• Com: ${profissional.nome}`);
   linhas.push(`• Nome: ${nome}`);

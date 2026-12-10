@@ -61,6 +61,10 @@ h1{font:600 clamp(24px,6vw,30px)/1.15 var(--display);text-transform:uppercase;le
 .servico .ico{width:26px;height:26px;flex:0 0 auto;stroke:var(--ouro);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .servico strong{display:block;font:600 17px var(--display);text-transform:uppercase;letter-spacing:.02em}
 .servico span{display:block;color:var(--cinza);font-size:14px}
+.servico.incluso,.servico.incluso[aria-checked="true"]{opacity:.55;cursor:default;background:var(--carvao-2);border-color:var(--linha)}
+.servico.incluso .marca{background:var(--apagado);border-color:var(--apagado)}
+.dica-combo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-6px 0 14px;
+  padding:12px 14px;border-radius:12px;background:var(--ouro-fundo);border:1px solid rgba(200,162,75,.45);font-size:14px}
 .servico .dur{display:inline-block;margin-top:4px;font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--ouro)}
 .servico .marca{margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:2px solid var(--linha);display:grid;place-items:center}
 .servico[aria-checked="true"]{border-color:var(--ouro);background:var(--ouro-fundo)}
@@ -210,7 +214,7 @@ h1{font:600 clamp(24px,6vw,30px)/1.15 var(--display);text-transform:uppercase;le
 import {
   SERVICOS, PROFISSIONAIS, JANELA_DIAS, agoraSP, somarDias, diaDaSemana, diaDisponivel,
   servicosEscolhidos, duracaoTotal, gerarHorarios, dataPorExtenso, mensagemWhatsApp,
-  nomesServicos, textoDuracao,
+  nomesServicos, textoDuracao, conflitam, textoPreco, textoTotal, comboMaisBarato,
 } from './agenda/regras.js';
 
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -277,13 +281,20 @@ async function carregarHorarios() {
 
 // ---- telas ----
 function telaServico() {
+  const combo = comboMaisBarato(escolhidos());
   return `<h1>Quais serviços você quer?</h1>
-  <p class="sub">Pode juntar mais de um.${st.servicos.size ? ` Total: <strong style="color:var(--creme)">${textoDuracao(duracaoTotal(escolhidos()))}</strong>` : ''}</p>
+  <p class="sub">Pode juntar mais de um.${st.servicos.size ? ` Total: <strong style="color:var(--creme)">${textoDuracao(duracaoTotal(escolhidos()))} · ${esc(textoTotal(escolhidos()))}</strong>` : ''}</p>
+  ${combo ? `<div class="dica-combo"><span><strong>${esc(combo.combo.nome)}</strong> sai por ${textoPreco(combo.combo.preco)} &mdash; ${textoPreco(combo.economia)} a menos.</span>
+    <button type="button" class="trocar" data-combo="${combo.combo.id}">Trocar pelo combo</button></div>` : ''}
   <div class="servicos" role="group" aria-label="Serviços">
-    ${SERVICOS.map(s => `
-      <button type="button" class="servico" role="checkbox" aria-checked="${st.servicos.has(s.id)}" data-servico="${s.id}">
-        ${ico(s.icone)}<span><strong>${esc(s.nome)}</strong><span>${esc(s.descricao)}</span><em class="dur">${s.adicional ? '+' : ''}${textoDuracao(s.duracao)}</em></span><i class="marca" aria-hidden="true"></i>
-      </button>`).join('')}
+    ${SERVICOS.map(s => {
+      const no = escolhidos().find(c => (c.inclui || []).includes(s.id));   // ja vem num combo marcado
+      const info = no ? `já vem no ${esc(no.nome.toLowerCase())}` : `${s.adicional ? '+' : ''}${textoDuracao(s.duracao)} · ${s.preco == null ? 'valor a consultar' : textoPreco(s.preco)}`;
+      return `
+      <button type="button" class="servico${no ? ' incluso' : ''}" role="checkbox" aria-checked="${!!no || st.servicos.has(s.id)}" ${no ? 'aria-disabled="true"' : ''} data-servico="${s.id}">
+        ${ico(s.icone)}<span><strong>${esc(s.nome)}</strong><span>${esc(s.descricao)}</span><em class="dur">${info}</em></span><i class="marca" aria-hidden="true"></i>
+      </button>`;
+    }).join('')}
   </div>`;
 }
 
@@ -366,6 +377,7 @@ function telaConfirmar() {
     ['Serviço', esc(nomesServicos(escolhidos())), 0],
     ['Dia', dataPorExtenso(st.data), PASSOS.findIndex(p => p.id === 'quando')],
     ['Horário', st.hora, -1],
+    ['Valor', esc(textoTotal(escolhidos())), -1],
     ...(st.profissional ? [['Com', esc(st.profissional.nome), -1]] : []),
     ['Nome', esc(st.nome), PASSOS.findIndex(p => p.id === 'dados')],
     ['WhatsApp', esc(st.telefone), -1],
@@ -391,7 +403,7 @@ function telaFim() {
   return `<div class="fim"><div class="selo"></div>
     <h1>Falta só enviar</h1>
     <p>O WhatsApp abriu com o seu pedido escrito. Envie a mensagem e a barbearia confirma o horário por lá.</p>
-    <p style="font-size:14px">${esc(nomesServicos(escolhidos()))} · ${dataPorExtenso(st.data)}, às ${st.hora}</p></div>`;
+    <p style="font-size:14px">${esc(nomesServicos(escolhidos()))} · ${dataPorExtenso(st.data)}, às ${st.hora} · ${esc(textoTotal(escolhidos()))}</p></div>`;
 }
 
 // ---- desenho ----
@@ -493,14 +505,20 @@ $('#tela').addEventListener('click', (ev) => {
   if (!b || b.disabled) return;
   esconderErro();
   if (b.dataset.servico) {
+    if (b.getAttribute('aria-disabled') === 'true') return;
     const id = b.dataset.servico;
     if (st.servicos.has(id)) st.servicos.delete(id);
     else {
-      const grupo = SERVICOS.find(s => s.id === id).grupo;
-      if (grupo) SERVICOS.filter(s => s.grupo === grupo).forEach(s => st.servicos.delete(s.id));
+      const novo = SERVICOS.find(s => s.id === id);
+      for (const outro of [...st.servicos]) if (conflitam(novo, SERVICOS.find(s => s.id === outro))) st.servicos.delete(outro);
       st.servicos.add(id);
     }
     st.horarios = null; st.hora = null;               // duracao mudou: horarios precisam ser recalculados
+  } else if (b.dataset.combo) {
+    const combo = SERVICOS.find(s => s.id === b.dataset.combo);
+    for (const outro of [...st.servicos]) if (outro === 'corte' || conflitam(combo, SERVICOS.find(s => s.id === outro))) st.servicos.delete(outro);
+    st.servicos.add(combo.id);
+    st.horarios = null; st.hora = null;
   } else if (b.dataset.pro) {
     st.profissional = PROFISSIONAIS.find(p => p.id === b.dataset.pro);
   } else if (b.dataset.mes) {

@@ -211,7 +211,7 @@ section{padding:60px 0}
 /* ---------- tabela de precos ---------- */
 .menu{display:grid;gap:14px}
 @media(min-width:380px){.menu{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:900px){.menu{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.menu{grid-template-columns:repeat(4,1fr)}}
 /* duas colunas no celular: card mais compacto para o texto continuar legivel */
 @media(max-width:620px){
   /* o icone sai de ao lado do titulo: nomes de uma palavra so ("ALISAMENTO")
@@ -232,6 +232,8 @@ section{padding:60px 0}
   background:var(--carvao-2);border:1px solid var(--linha);border-radius:var(--radius);
   padding:24px 22px;display:flex;flex-direction:column
 }
+.menu a.item{text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.menu a.item:hover{border-color:rgba(200,162,75,.6);transform:translateY(-2px)}
 .item.destaque{border-color:var(--ouro);box-shadow:0 0 0 1px rgba(200,162,75,.35) inset}
 .tag{
   align-self:flex-start;font-family:Oswald,sans-serif;font-size:11px;letter-spacing:.16em;
@@ -862,62 +864,75 @@ html[data-draft="on"] .so-rascunho{display:block}
      ============================================================ -->
 <section>
   <div class="wrap">
-    <p class="kicker">O que fazemos</p>
-    <h2>Serviços</h2>
+    <p class="kicker">Preços</p>
+    <h2>Serviços e valores</h2>
     <hr class="rule">
 
     <div class="menu">
-      <div class="item destaque">
+      <a class="item destaque" href="agendar?servico=corte">
         <span class="tag">Mais pedido</span>
         <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-tesoura"/></svg><h3>Corte</h3></div>
         <ul>
           <li>Degradê, social na tesoura ou máquina</li>
-          <li>Com visagismo e acabamento na navalha</li>
         </ul>
-        <p class="preco consulte">Consulte no WhatsApp</p>
-      </div>
+        <p class="preco"><span class="cifra">R$</span>30</p>
+      </a>
 
-      <div class="item">
+      <a class="item" href="agendar?servico=barba">
         <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-navalha"/></svg><h3>Barba</h3></div>
         <ul>
-          <li>Feita na navalha</li>
-          <li>Contorno desenhado</li>
+          <li>Feita na navalha, contorno desenhado</li>
         </ul>
-        <p class="preco consulte">Consulte no WhatsApp</p>
-      </div>
+        <p class="preco"><span class="cifra">R$</span>25</p>
+      </a>
 
-      <div class="item">
-        <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-gota"/></svg><h3>Alisamento</h3></div>
-        <ul>
-          <li>Para quem quer o cabelo liso</li>
-        </ul>
-        <p class="preco consulte">Consulte no WhatsApp</p>
-      </div>
-
-      <div class="item">
-        <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-pente"/></svg><h3>Acabamento</h3></div>
-        <ul>
-          <li>O pezinho, na navalha</li>
-          <li>Entre um corte e outro</li>
-        </ul>
-        <p class="preco consulte">Consulte no WhatsApp</p>
-      </div>
-
-      <div class="item">
+      <a class="item" href="agendar?servico=sobrancelha">
         <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-espelho"/></svg><h3>Sobrancelha</h3></div>
         <ul>
           <li>Desenho e limpeza</li>
         </ul>
-        <p class="preco consulte">Consulte no WhatsApp</p>
-      </div>
+        <p class="preco"><span class="cifra">R$</span>5</p>
+      </a>
 
-      <div class="item">
+      <a class="item" href="agendar?servico=corte-bigode">
+        <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-tesoura"/></svg><h3>Corte + bigode + sobrancelha</h3></div>
+        <ul>
+          <li>O corte com o bigode alinhado</li>
+        </ul>
+        <p class="preco"><span class="cifra">R$</span>40</p>
+      </a>
+
+      <a class="item" href="agendar?servico=corte-barba">
+        <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-navalha"/></svg><h3>Corte + barba + sobrancelha</h3></div>
+        <ul>
+          <li>O pacote completo</li>
+        </ul>
+        <p class="preco"><span class="cifra">R$</span>50</p>
+      </a>
+
+      <a class="item" href="agendar?servico=alisamento">
+        <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-gota"/></svg><h3>Alisamento</h3></div>
+        <ul>
+          <li>Para quem quer o cabelo liso</li>
+        </ul>
+        <p class="preco"><span class="cifra">R$</span>30</p>
+      </a>
+
+      <a class="item" href="agendar?servico=hidratacao">
         <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-gota"/></svg><h3>Hidratação</h3></div>
         <ul>
           <li>Pro cabelo e pra barba</li>
         </ul>
+        <p class="preco"><span class="cifra">R$</span>10</p>
+      </a>
+
+      <a class="item" href="agendar?servico=acabamento">
+        <div class="ico-cabec"><svg class="ico" aria-hidden="true"><use href="#i-pente"/></svg><h3>Acabamento (pezinho)</h3></div>
+        <ul>
+          <li>O contorno na navalha, entre um corte e outro</li>
+        </ul>
         <p class="preco consulte">Consulte no WhatsApp</p>
-      </div>
+      </a>
     </div>
 
     <p class="mini" style="margin-top:18px;color:var(--cinza)">
@@ -929,7 +944,7 @@ html[data-draft="on"] .so-rascunho{display:block}
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-agenda"/></svg>
         Agendar meu horário
       </a>
-      <p class="cta-micro">Pergunte o valor e já marque o horário na mesma conversa.</p>
+      <p class="cta-micro">Toque num serviço para agendar já com ele marcado.</p>
     </div>
   </div>
 </section>
@@ -997,7 +1012,7 @@ html[data-draft="on"] .so-rascunho{display:block}
     <ul class="resumo">
       <li>Hora marcada, um cliente por vez</li>
       <li>Corte e barba com acabamento na navalha</li>
-      <li>Valor combinado antes, na conversa</li>
+      <li>Preço na tabela, sem surpresa no caixa</li>
     </ul>
 
     <div class="cta-bloco">
@@ -1056,6 +1071,7 @@ html[data-draft="on"] .so-rascunho{display:block}
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"19:00"},
     {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"08:00","closes":"19:00"}
   ],
+  "priceRange":"R$ 5 - R$ 50",
   "paymentAccepted":"Dinheiro, Pix, Cartão",
   "potentialAction":{"@type":"ReserveAction","target":"https://www.dummnushub.com.br/agendar"},
   "employee":{"@type":"Person","name":"Vitor Tavares","jobTitle":"Barbeiro"},

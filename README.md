@@ -31,11 +31,12 @@ Mídia em `assets/`:
 Os vídeos só baixam quando alguém toca no play. Para trocar um arquivo,
 mantenha o nome e a proporção.
 
-### Preços (guardados, fora da página por enquanto)
+### Preços
 
-A tabela mostra os serviços sem valor, com "Consulte no WhatsApp". Quando
-quiser publicar os preços, eles eram: corte a partir de R$ 29,99 · barba
-R$ 19,99 · alisamento R$ 24,99 · acabamento (pezinho) R$ 14,99.
+Na página e no agendamento, vindos de `agenda/regras.js`: corte R$ 30 · barba R$ 25 ·
+sobrancelha R$ 5 · corte + bigode + sobrancelha R$ 40 · corte + barba + sobrancelha R$ 50 ·
+alisamento R$ 30 · hidratação R$ 10. **O acabamento (pezinho) está como "consulte"**: não
+estava na tabela de preços.
 
 ### Vale acrescentar depois
 
@@ -72,10 +73,12 @@ Todo horário dentro do expediente aparece livre. Na confirmação, o servidor c
 dia e o horário e abre o WhatsApp da barbearia com o pedido escrito (serviço, dia, horário,
 nome, telefone, observação). O cliente só envia; a barbearia confirma por lá.
 
-**Durações (informadas pela barbearia):** corte + sobrancelha 40 min · corte + sobrancelha +
-bigode 50 · barba 30 · alisamento 20 · acabamento (pezinho) 15 · hidratação +15. Os dois
-cortes são um ou outro; os demais se somam. Os horários começam de 30 em 30 minutos, e o
-tempo que fica bloqueado na agenda é o exato (um corte de 40 min às 9h libera às 9h40).
+**Durações:** informadas pela barbearia: corte + sobrancelha 40 min, corte + sobrancelha +
+bigode 50, barba 30, alisamento 20, pezinho 15, hidratação +15. No cardápio, o corte ficou com
+35 e a sobrancelha com 5 (somam os 40), e corte + barba + sobrancelha com 70 (40 + 30).
+Os cortes são um ou outro; um combo não deixa marcar junto o que já vem nele; corte e barba
+separados mostram a sugestão do combo, que sai mais barato. Os horários começam de 30 em 30,
+e o tempo bloqueado é o exato.
 
 ### Para ligar o Google Agenda
 
