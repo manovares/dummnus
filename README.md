@@ -80,19 +80,46 @@ Os cortes são um ou outro; um combo não deixa marcar junto o que já vem nele;
 separados mostram a sugestão do combo, que sai mais barato. Os horários começam de 30 em 30,
 e o tempo bloqueado é o exato.
 
-### Para ligar o Google Agenda
+### Google Agenda
 
-Muda só `api/_lib/calendario.js`:
+A conexão já está escrita em `api/_lib/calendario.js` e **liga sozinha** quando as três
+variáveis abaixo existem na Vercel. Sem elas, o site segue em modo local (WhatsApp).
 
-- `buscarOcupados(data)` passa a consultar os horários ocupados do dia (`freebusy.query`);
-- `criarAgendamento(ag)` confere de novo e cria o evento (`events.insert`);
-- `MODO` vira `'google'`. A página passa sozinha a mostrar só horário livre e a confirmar
-  na hora, sem WhatsApp.
+Com a agenda ligada: só aparece horário livre na agenda do dono, a confirmação é na hora
+("Horário confirmado", sem WhatsApp), e cada agendamento vira um evento com serviço, valor,
+nome, WhatsApp (com link) e observação. O servidor confere a agenda de novo antes de gravar,
+então dois clientes não pegam o mesmo horário. Compromissos que o dono põe na agenda
+(almoço, folga, consulta) bloqueiam o horário no site automaticamente.
 
-O caminho recomendado é uma **conta de serviço** do Google: o dono compartilha a agenda dele
-com o e-mail dessa conta, e as credenciais ficam em variáveis de ambiente na Vercel
-(`GOOGLE_CALENDAR_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`), nunca no código.
-O dono não precisa fazer login no site, e o acesso se revoga parando de compartilhar a agenda.
+**1. Conta de serviço (no seu Google, uma vez só)** — console.cloud.google.com
+1. Crie um projeto (ex.: `dumnus-agenda`).
+2. APIs e serviços → Biblioteca → **Google Calendar API** → Ativar.
+3. IAM e administrador → Contas de serviço → Criar. Nome: `agenda-site`. Sem papéis.
+4. Abra a conta criada → Chaves → Adicionar chave → JSON. Baixa um arquivo `.json`.
+   **Não coloque esse arquivo no projeto nem mande por WhatsApp.**
+
+**2. Compartilhar a agenda (no Google Agenda do dono)**
+calendar.google.com no computador → ⚙ Configurações → na esquerda, a agenda dele →
+Compartilhar com pessoas específicas → Adicionar → o e-mail da conta de serviço
+(`...@...iam.gserviceaccount.com`) → permissão **Fazer alterações nos eventos**.
+Na mesma página, em "Integrar agenda", está o **ID da agenda** (na principal, é o Gmail dele).
+
+**3. Variáveis na Vercel** — projeto → Settings → Environment Variables
+
+| Nome | Valor |
+|---|---|
+| `GOOGLE_CALENDAR_ID` | o ID da agenda (passo 2) |
+| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | o `client_email` do arquivo `.json` |
+| `GOOGLE_PRIVATE_KEY` | o `private_key` do arquivo `.json`, inteiro, de `-----BEGIN` a `END PRIVATE KEY-----` |
+
+Depois: Deployments → os três pontinhos do último → **Redeploy**. As variáveis só valem num
+deploy novo.
+
+**Para desligar:** o dono para de compartilhar a agenda com a conta de serviço.
+
+**Ponto de atenção:** com a agenda ligada, qualquer pessoa pode marcar horário sem
+confirmação. Se aparecer agendamento falso, a próxima camada é confirmar pelo WhatsApp do
+cliente antes de gravar.
 
 ---
 

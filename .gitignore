@@ -1,3 +1,8 @@
 .DS_Store
 .vercel
 node_modules/
+
+# chaves do Google nunca entram no repositorio: vao nas variaveis de ambiente da Vercel
+*.json
+!package.json
+!vercel.json
